@@ -2,7 +2,7 @@ const express = require('express');
 
 const mysql=require("mysql2");
 const app = express()
-app.use("/css", express.static(__dirname + "/css"));
+app.use("/css", express.static(__dirname + "/CSS"));
 app.use("/img", express.static(__dirname + "/img"));
 app.use("/js", express.static(__dirname + "/js"));
 
@@ -16,9 +16,9 @@ let conexion=mysql.createConnection({
 app.set("view engine", "ejs");
 app.use(express.json());
 app.use(express.urlencoded({extended:false}))
-
+app.use(express.static(__dirname));
 app.get('/', function(req, res){
-  res.sendFile(__dirname + '/index.html')
+  res.sendFile(__dirname + '/login.html')
 })
 app.post('/login', function(req, res){
   const datos=req.body;
