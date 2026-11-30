@@ -42,6 +42,6 @@ conexion.query(registrar, function(error){
 });
 });
 
-app.listen(5000, () => {
+app.listen(8080, () => {
   console.log("Servidor creado en localhost");
 })
